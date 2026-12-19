@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediFast — Medicine Delivery & Healthcare Assist</title>
+<style>
+:root{
+  --green:#0a9f68;--green2:#087d55;--light:#effaf5;--mint:#dff5eb;
+  --text:#18332b;--muted:#6d7f78;--border:#dfe9e5;--danger:#e53935;
+  --white:#fff;--shadow:0 10px 35px rgba(20,80,60,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;color:var(--text);background:#f7faf9;line-height:1.5}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+.topbar{background:#063f30;color:#fff;font-size:13px;padding:8px 0}
+.topbar .container{display:flex;justify-content:space-between}
+.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--border)}
+.nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.logo{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:800;color:var(--green)}
+.logo-mark{width:42px;height:42px;border:3px solid var(--green);border-radius:12px;display:grid;place-items:center;font-size:23px}
+.navlinks{display:flex;gap:25px;font-size:14px;font-weight:600}
+.navlinks a:hover{color:var(--green)}
+.nav-actions{display:flex;gap:10px}
+.btn{padding:11px 18px;border-radius:10px;font-weight:700}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green2)}
+.btn-outline{background:#fff;border:1px solid var(--green);color:var(--green)}
+.hero{padding:70px 0 55px;background:linear-gradient(135deg,#eafff5,#fff)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}
+.badge{display:inline-block;background:#d8f5e8;color:var(--green2);padding:7px 13px;border-radius:30px;font-weight:700;font-size:13px;margin-bottom:16px}
+.hero h1{font-size:52px;line-height:1.08;margin-bottom:18px}
+.hero h1 span{color:var(--green)}
+.hero p{color:var(--muted);font-size:17px;max-width:580px;margin-bottom:26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-card{background:#fff;border:1px solid var(--border);border-radius:28px;padding:30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.delivery-art{height:330px;border-radius:22px;background:linear-gradient(145deg,#e0f8ed,#fff);display:flex;align-items:center;justify-content:center;font-size:130px}
+.floating{position:absolute;background:#fff;padding:14px 18px;border-radius:15px;box-shadow:var(--shadow);font-weight:700}
+.float1{top:25px;left:20px}.float2{bottom:28px;right:20px}
+.section{padding:70px 0}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head h2{font-size:32px;margin-bottom:8px}
+.section-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.services{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 5px 20px rgba(20,80,60,.04)}
+.service-card{transition:.2s}
+.service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.icon{width:48px;height:48px;border-radius:14px;background:var(--light);display:grid;place-items:center;font-size:24px;margin-bottom:15px}
+.service-card h3{font-size:17px;margin-bottom:7px}
+.service-card p{font-size:13px;color:var(--muted)}
+.searchbox{display:flex;background:#fff;border:1px solid var(--border);border-radius:14px;padding:6px;margin:25px auto;max-width:650px}
+.searchbox input{flex:1;border:0;outline:0;padding:12px;background:transparent}
+.searchbox button{width:48px;border-radius:10px;background:var(--green);color:#fff}
+.medicine-grid{grid-template-columns:repeat(4,1fr)}
+.product-img{height:145px;background:#f3f8f6;border-radius:14px;display:grid;place-items:center;font-size:70px;margin-bottom:14px}
+.product h3{font-size:16px}.product small{color:var(--muted)}
+.price{font-weight:800;font-size:18px;margin:8px 0}
+.product .btn{width:100%}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:stretch}
+.feature-list{display:grid;gap:12px;margin-top:20px}
+.feature-list div{display:flex;gap:12px;align-items:flex-start;padding:15px;background:#fff;border:1px solid var(--border);border-radius:14px}
+.check{color:var(--green);font-weight:900}
+.emergency{background:#fff0ef;border:1px solid #ffd4d1}
+.emergency .icon{background:#ffe0dd;color:var(--danger)}
+.dashboard{background:#fff;border:1px solid var(--border);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.dashboard-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{padding:17px;border-radius:15px;background:var(--light)}
+.stat b{font-size:24px;display:block}
+.stat span{color:var(--muted);font-size:12px}
+.progress{height:8px;background:#e4eeea;border-radius:10px;margin-top:8px;overflow:hidden}
+.progress i{display:block;height:100%;width:78%;background:var(--green)}
+footer{background:#073d2f;color:#d9eee7;padding:55px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:35px}
+footer h3{color:#fff;margin-bottom:15px}footer p,footer a{font-size:13px;color:#b7d2ca;display:block;margin:8px 0}
+.copy{border-top:1px solid #28594d;margin-top:30px;padding-top:18px;text-align:center;font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:20px;width:min(520px,100%);padding:28px;position:relative}
+.close{position:absolute;right:18px;top:15px;background:#eef5f2;border-radius:50%;width:34px;height:34px}
+.form{display:grid;gap:13px;margin-top:18px}.form input,.form select{padding:12px;border:1px solid var(--border);border-radius:10px;outline:0}
+.mobile-menu{display:none}
+.toast{position:fixed;right:20px;bottom:20px;background:#073d2f;color:#fff;padding:14px 18px;border-radius:12px;display:none;z-index:100}
+@media(max-width:900px){
+ .navlinks{display:none}.mobile-menu{display:block}.hero-grid,.split{grid-template-columns:1fr}
+ .services{grid-template-columns:repeat(2,1fr)}.medicine-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:40px}
+}
+@media(max-width:560px){
+ .topbar{display:none}.nav-inner{height:65px}.nav-actions .btn-outline{display:none}
+ .services,.medicine-grid,.stats,.footer-grid{grid-template-columns:1fr}
+ .section{padding:50px 0}.hero{padding:45px 0}.hero h1{font-size:35px}
+ .delivery-art{height:240px;font-size:95px}.float1{left:10px}.float2{right:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="container"><span>24/7 Healthcare Support</span><span>📞 Emergency: 108 &nbsp; | &nbsp; Free delivery on selected orders</span></div></div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#"><span class="logo-mark">✚</span>MediFast</a>
+    <nav class="navlinks">
+      <a href="#home">Home</a><a href="#medicines">Medicines</a><a href="#services">Services</a>
+      <a href="#health">Health Assist</a><a href="#orders">Orders</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-outline" onclick="openModal('login')">Login</button>
+      <button class="btn btn-primary" onclick="openModal('signup')">Get Started</button>
+      <button class="btn btn-outline mobile-menu" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+ <div class="container hero-grid">
+  <div>
+   <span class="badge">Medicine Delivery + Healthcare Assist</span>
+   <h1>Your Health,<br><span>We Deliver!</span></h1>
+   <p>MediFast is an all-in-one healthcare platform to order medicines, upload prescriptions, consult doctors, find nearby hospitals and access useful health services.</p>
+   <div class="hero-actions">
+    <button class="btn btn-primary" onclick="document.querySelector('#medicines').scrollIntoView({behavior:'smooth'})">Order Medicines</button>
+    <button class="btn btn-outline" onclick="openModal('doctor')">Consult a Doctor</button>
+   </div>
+  </div>
+  <div class="hero-card">
+   <div class="floating float1">🚚 Fast Delivery</div>
+   <div class="delivery-art">🛵💊</div>
+   <div class="floating float2">✓ Trusted Healthcare</div>
+  </div>
+ </div>
+</section>
+
+<section id="services" class="section">
+ <div class="container">
+  <div class="section-head"><h2>Healthcare Services</h2><p>Important healthcare support in one place.</p></div>
+  <div class="grid services">
+   <div class="card service-card" onclick="openModal('ambulance')"><div class="icon">🚑</div><h3>Ambulance</h3><p>Request an ambulance with quick emergency assistance.</p></div>
+   <div class="card service-card" onclick="openModal('doctor')"><div class="icon">👨‍⚕️</div><h3>Doctor Consult</h3><p>Connect with doctors through video or chat.</p></div>
+   <div class="card service-card" onclick="openModal('hospital')"><div class="icon">🏥</div><h3>Nearby Hospitals</h3><p>Find hospitals and clinics near your location.</p></div>
+   <div class="card service-card" onclick="openModal('scheme')"><div class="icon">🏛️</div><h3>Government Schemes</h3><p>Explore healthcare schemes and eligibility details.</p></div>
+   <div class="card service-card" onclick="openModal('finance')"><div class="icon">💰</div><h3>Financial Assistance</h3><p>Discover possible financial support for treatment.</p></div>
+   <div class="card service-card" onclick="openModal('blood')"><div class="icon">🩸</div><h3>Blood Bank Finder</h3><p>Find nearby blood banks and request blood.</p></div>
+   <div class="card service-card" onclick="openModal('lab')"><div class="icon">🧪</div><h3>Lab Test Booking</h3><p>Book common diagnostic tests at home or nearby labs.</p></div>
+   <div class="card service-card" onclick="openModal('insurance')"><div class="icon">🛡️</div><h3>Health Insurance</h3><p>Explore health insurance plans and benefits.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="medicines" class="section" style="background:#fff">
+ <div class="container">
+  <div class="section-head"><h2>Order Medicines</h2><p>Search medicines and add them to your cart.</p></div>
+  <div class="searchbox"><input id="search" placeholder="Search medicines, health products..." oninput="filterProducts()"><button>⌕</button></div>
+  <div id="products" class="grid medicine-grid"></div>
+ </div>
+</section>
+
+<section id="health" class="section">
+ <div class="container split">
+  <div class="card">
+   <span class="badge">Healthcare Assist</span>
+   <h2>More than medicine delivery.</h2>
+   <p style="color:var(--muted);margin-top:8px">MediFast combines e-pharmacy features with practical healthcare assistance.</p>
+   <div class="feature-list">
+    <div><span class="check">✓</span><span><b>Digital Health Records</b><br><small>Store prescriptions, reports and medical history securely.</small></span></div>
+    <div><span class="check">✓</span><span><b>Emergency SOS</b><br><small>Quick access to emergency contacts and ambulance services.</small></span></div>
+    <div><span class="check">✓</span><span><b>Nearby Medical Stores</b><br><small>Find pharmacies and healthcare facilities nearby.</small></span></div>
+    <div><span class="check">✓</span><span><b>Medicine Reminders</b><br><small>Keep track of your daily medicine schedule.</small></span></div>
+   </div>
+  </div>
+  <div class="dashboard">
+   <div class="dashboard-top"><div><h3>Health Dashboard</h3><small>Good morning, John 👋</small></div><span>🔔</span></div>
+   <div class="stats">
+    <div class="stat"><span>Health Score</span><b>85</b><small>Good</small></div>
+    <div class="stat"><span>Medicine Today</span><b>2</b><small>Reminders</small></div>
+    <div class="stat"><span>Reports</span><b>3</b><small>Available</small></div>
+   </div>
+   <div style="margin-top:25px"><b>Monthly health activity</b><div class="progress"><i></i></div><small style="color:var(--muted)">78% completed</small></div>
+   <button class="btn btn-primary" style="width:100%;margin-top:22px" onclick="openModal('records')">View Health Records</button>
+  </div>
+ </div>
+</section>
+
+<section id="orders" class="section">
+ <div class="container split">
+  <div class="card">
+   <span class="badge">Easy Prescription</span>
+   <h2>Upload your prescription</h2>
+   <p style="color:var(--muted);margin:10px 0 20px">Upload JPG, PNG or PDF and our pharmacy team can review it.</p>
+   <input type="file" id="prescription" accept=".jpg,.jpeg,.png,.pdf" style="width:100%;padding:12px;border:1px dashed var(--green);border-radius:12px">
+   <button class="btn btn-primary" style="width:100%;margin-top:15px" onclick="uploadPrescription()">Upload Prescription</button>
+  </div>
+  <div class="card emergency">
+   <div class="icon">🆘</div>
+   <h2>Emergency SOS</h2>
+   <p style="margin:8px 0 18px;color:#735b59">For emergencies, contact the appropriate emergency service immediately.</p>
+   <button class="btn" style="background:var(--danger);color:#fff;width:100%" onclick="emergency()">Call 108 Now</button>
+   <div class="feature-list" style="margin-top:15px">
+    <div><span>📍</span> Share live location</div><div><span>🏥</span> Find nearby hospitals</div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div><h3>✚ MediFast</h3><p>Medicine Delivery & Healthcare Assist.</p><p>Your Health, We Deliver!</p></div>
+   <div><h3>Services</h3><a href="#medicines">Medicines</a><a href="#services">Doctor Consult</a><a href="#services">Lab Tests</a><a href="#services">Insurance</a></div>
+   <div><h3>Healthcare Assist</h3><a href="#health">Health Records</a><a href="#services">Blood Bank</a><a href="#services">Government Schemes</a><a href="#orders">Emergency SOS</a></div>
+   <div><h3>Support</h3><p>📞 +91 98765 43210</p><p>✉ support@medifast.example</p><p>24/7 customer support</p></div>
+  </div>
+  <div class="copy">© 2026 MediFast. Demo project UI — connect a backend/payment gateway for production use.</div>
+ </div>
+</footer>
+
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal()">×</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const products=[
+ {name:"Paracetamol 650mg",price:15,emoji:"💊",type:"Tablet"},
+ {name:"Azithromycin 500mg",price:75,emoji:"💊",type:"Tablet"},
+ {name:"Vitamin C 500mg",price:120,emoji:"🟠",type:"Tablet"},
+ {name:"Dolo 650mg",price:40,emoji:"💊",type:"Tablet"},
+ {name:"Crocin Advance 500mg",price:45,emoji:"💊",type:"Tablet"},
+ {name:"Vicks Action 500",price:55,emoji:"🟦",type:"Tablet"},
+ {name:"Cough Syrup",price:95,emoji:"🧴",type:"Syrup"},
+ {name:"Multivitamin",price:180,emoji:"🟡",type:"Capsule"}
+];
+let cart=[];
+
+function renderProducts(list=products){
+ const el=document.getElementById("products");
+ el.innerHTML=list.map((p,i)=>`
+  <div class="card product">
+   <div class="product-img">${p.emoji}</div>
+   <h3>${p.name}</h3><small>${p.type}</small>
+   <div class="price">₹${p.price}</div>
+   <button class="btn btn-primary" onclick="addCart(${i})">Add to Cart</button>
+  </div>`).join("");
+}
+function filterProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ renderProducts(products.filter(p=>p.name.toLowerCase().includes(q)));
+}
+function addCart(i){
+ cart.push(products[i]); toast(products[i].name+" added to cart ✓");
+}
+function toast(msg){
+ const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";
+ setTimeout(()=>t.style.display="none",2200);
+}
+const modalData={
+ login:`<h2>Welcome back</h2><p style="color:var(--muted)">Login to continue to MediFast.</p><div class="form"><input placeholder="Mobile number or email"><input type="password" placeholder="Password"><button class="btn btn-primary" onclick="submitForm('Logged in successfully ✓')">Login</button></div>`,
+ signup:`<h2>Create your MediFast account</h2><p style="color:var(--muted)">Get access to medicines and healthcare services.</p><div class="form"><input placeholder="Full name"><input placeholder="Mobile number"><input placeholder="Email"><input type="password" placeholder="Password"><button class="btn btn-primary" onclick="submitForm('Account created ✓')">Create Account</button></div>`,
+ doctor:`<h2>Book Doctor Consultation</h2><p style="color:var(--muted)">Choose a consultation type.</p><div class="form"><select><option>General Physician</option><option>Pediatrician</option><option>Dermatologist</option></select><input type="date"><select><option>10:00 AM</option><option>12:00 PM</option><option>4:00 PM</option></select><button class="btn btn-primary" onclick="submitForm('Appointment request submitted ✓')">Confirm Appointment</button></div>`,
+ ambulance:`<h2>Emergency Ambulance</h2><p style="color:var(--muted)">Enter pickup details. For a real emergency, call your local emergency number.</p><div class="form"><input placeholder="Pickup location"><input placeholder="Hospital / destination"><select><option>Basic Life Support</option><option>Advanced Life Support</option></select><button class="btn btn-primary" onclick="submitForm('Ambulance request created ✓')">Request Ambulance</button></div>`,
+ hospital:`<h2>Nearby Hospitals</h2><p style="color:var(--muted)">Demo results for Pune, Maharashtra.</p><div class="feature-list"><div>🏥 Sassoon Hospital — 2.1 km</div><div>🏥 Ruby Hall Clinic — 3.6 km</div><div>🏥 Jehangir Hospital — 2.8 km</div><div>🏥 Poona Hospital — 4.5 km</div></div>`,
+ scheme:`<h2>Government Health Schemes</h2><p style="color:var(--muted)">Explore programs such as Ayushman Bharat (PM-JAY). Verify eligibility and current details through official government sources.</p><button class="btn btn-primary" style="margin-top:18px" onclick="toast('Scheme section opened ✓');closeModal()">Explore Schemes</button>`,
+ finance:`<h2>Financial Assistance</h2><p style="color:var(--muted)">Find information about NGO assistance, trusts and other medical support programs.</p><div class="feature-list"><div>🤝 NGO Assistance</div><div>💚 Trust & Foundation Support</div><div>📋 Crowdfunding Information</div></div>`,
+ blood:`<h2>Blood Bank Finder</h2><p style="color:var(--muted)">Demo nearby blood banks.</p><div class="feature-list"><div>🩸 Pune Blood Bank — 1.5 km</div><div>🩸 Jehangir Blood Bank — 2.3 km</div><div>🩸 Red Cross Blood Bank — 3.1 km</div></div>`,
+ lab:`<h2>Lab Test Booking</h2><p style="color:var(--muted)">Book a diagnostic test.</p><div class="form"><select><option>Complete Blood Count (CBC)</option><option>Lipid Profile</option><option>Thyroid Profile</option><option>Diabetes Screening</option></select><input type="date"><button class="btn btn-primary" onclick="submitForm('Lab test booked ✓')">Book Test</button></div>`,
+ insurance:`<h2>Health Insurance</h2><p style="color:var(--muted)">Compare plan information and coverage options.</p><div class="feature-list"><div>🛡️ Star Health</div><div>🛡️ HDFC ERGO</div><div>🛡️ ICICI Lombard</div></div>`,
+ records:`<h2>Digital Health Records</h2><div class="feature-list"><div>📄 Blood Test Report — 20 May 2024</div><div>🩻 Chest X-Ray — 15 May 2024</div><div>💊 Prescription — 10 May 2024</div><div>📄 Diabetes Report — 02 May 2024</div></div>`
+};
+function openModal(type){
+ document.getElementById("modalContent").innerHTML=modalData[type]||"<h2>MediFast Service</h2>";
+ document.getElementById("modal").classList.add("show");
+}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function submitForm(msg){closeModal();toast(msg)}
+function uploadPrescription(){
+ const f=document.getElementById("prescription").files[0];
+ if(!f){toast("Please select a prescription file");return}
+ toast("Prescription uploaded: "+f.name+" ✓");
+}
+function emergency(){
+ toast("Emergency action selected. Calling 108 would require a real mobile integration.");
+}
+function toggleMenu(){toast("On mobile, use the page sections below the header.")}
+renderProducts();
+</script>
+</body>
+</html>
